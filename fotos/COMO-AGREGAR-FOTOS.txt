@@ -1,0 +1,17 @@
+COMO AGREGAR FOTOS A JOSSS PHOTOS
+
+Las fotos de la galeria estan organizadas por carpetas:
+- fotos\deportes
+- fotos\eventos
+
+Para agregar una foto:
+1. Copia el archivo .jpeg en la carpeta que corresponda.
+2. Usa un nombre corto y ordenado, por ejemplo futbol-15.jpeg o evento-07.jpeg.
+3. Abre index.html y busca "const fotos = [".
+4. Agrega una linea dentro de la lista, usando la ruta y categoria correctas:
+   { archivo: "fotos/deportes/futbol-15.jpeg", categoria: "deportes", texto: "Futbol · Descripcion breve" },
+5. Guarda index.html y vuelve a cargar la pagina.
+
+Para fotos de eventos, usa la carpeta "fotos/eventos" y la categoria "eventos".
+No es necesario volver a copiar las fotos anteriores. Los originales que estaban
+en la carpeta joss-phots se conservaron sin cambios.
