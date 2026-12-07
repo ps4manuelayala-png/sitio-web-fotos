@@ -1,6 +1,4 @@
 const fotos = [
-  { archivo: "fotos/portafolio/portafolio-01.jpeg", categoria: "personal", texto: "Retrato familiar" },
-  { archivo: "fotos/portafolio/portafolio-02.jpeg", categoria: "personal", texto: "Retrato personal" },
   { archivo: "fotos/portafolio/portafolio-03.jpeg", categoria: "deportiva", texto: "Fútbol · Jugador en acción" },
   { archivo: "fotos/portafolio/portafolio-04.jpeg", categoria: "deportiva", texto: "Fútbol · Celebración en la cancha" },
   { archivo: "fotos/portafolio/portafolio-05.jpeg", categoria: "deportiva", texto: "Fútbol · Disputa por el balón" },
@@ -16,6 +14,15 @@ const fotos = [
   { archivo: "fotos/portafolio/portafolio-17.jpeg", categoria: "personal", texto: "Música · Músico en desfile" },
   { archivo: "fotos/portafolio/portafolio-18.jpeg", categoria: "personal", texto: "Música · Instrumentista en desfile" }
 ];
+
+const fotosSemifinal = Array.from({ length: 21 }, (_, indice) => {
+  const numero = String(indice + 1).padStart(2, "0");
+  return {
+    archivo: `fotos/deportes/semifinal-ida-${numero}.jpeg`,
+    categoria: "semifinal",
+    texto: `Semifinal de ida · Inter de Tecla vs. Luis Ángel Firpo · Foto ${indice + 1}`
+  };
+});
 
 const whatsappBaseUrl = "https://wa.me/50361072525";
 
@@ -45,10 +52,11 @@ function createPhotoCard(foto) {
 function renderPhotoGalleries() {
   const galerias = {
     deportiva: document.getElementById("galeria-deportiva"),
-    personal: document.getElementById("galeria-personal")
+    personal: document.getElementById("galeria-personal"),
+    semifinal: document.getElementById("galeria-semifinal")
   };
 
-  for (const foto of fotos) {
+  for (const foto of [...fotos, ...fotosSemifinal]) {
     const galeria = galerias[foto.categoria];
     if (!galeria) {
       throw new Error(`No existe una galería para la categoría "${foto.categoria}".`);
